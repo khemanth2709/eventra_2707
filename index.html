@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventra - Premium Wedding Vendor Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables with Enhanced Color Scheme */
+        :root {
+            --primary-color: #9D2933;
+            --primary-light: #B84C54;
+            --primary-dark: #7A1F27;
+            --secondary-color: #D4AF37;
+            --accent-color: #E8C547;
+            --text-primary: #2C2C2C;
+            --text-secondary: #5A5A5A;
+            --text-light: #8C8C8C;
+            --bg-light: #FCF9F5;
+            --bg-white: #FFFFFF;
+            --border-color: #E8E2D9;
+            --success-color: #48BB78;
+            --warning-color: #ED8936;
+            --error-color: #F56565;
+
+            /* Enhanced Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+
+            /* Typography */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+
+            /* Shadows - Enhanced */
+            --shadow-sm: 0 2px 8px rgba(157, 41, 51, 0.08);
+            --shadow-md: 0 6px 16px rgba(157, 41, 51, 0.12);
+            --shadow-lg: 0 12px 28px rgba(157, 41, 51, 0.15);
+            --shadow-xl: 0 20px 40px rgba(157, 41, 51, 0.2);
+            --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+
+            /* Transitions - Enhanced */
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #9D2933 0%, #B84C54 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #F4E4A6 100%);
+            --gradient-light: linear-gradient(135deg, #FCF9F5 0%, #FFFFFF 100%);
+        }
+
+        /* Reset & Base Styles with Enhanced Animations */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Advanced Header & Navigation with Animations */
+        .header {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition-normal);
+            transform: translateY(0);
+        }
+
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav__logo {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            transition: var(--transition-normal);
+        }
+
+        .nav__logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav__logo i {
+            color: var(--secondary-color);
+        }
+
+        .nav__menu {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .nav__link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav__link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition-normal);
+        }
+
+        .nav__link:hover,
+        .nav__link--active {
+            color: var(--primary-color);
+        }
+
+        .nav__link:hover::before,
+        .nav__link--active::before {
+            width: 100%;
+        }
+
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-normal);
+        }
+
+        .nav__hamburger:hover {
+            background: rgba(157, 41, 51, 0.1);
+        }
+
+        .nav__hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 2px 0;
+            transition: var(--transition-normal);
+            transform-origin: center;
+        }
+
+        .nav__hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav__hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav__hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Advanced Search Bar with Animation */
+        .search-bar {
+            display: none;
+            background: var(--bg-white);
+            padding: var(--space-lg);
+            border-top: 1px solid var(--border-color);
+            animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-bar__form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: var(--space-md);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-bar__input {
+            padding: var(--space-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            transition: var(--transition-normal);
+            background: var(--bg-light);
+        }
+
+        .search-bar__input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(157, 41, 51, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .search-bar__btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-weight: 600;
+        }
+
+        .search-bar__btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Enhanced Hero Section with Advanced Animations */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+            align-items: center;
+            padding: var(--space-3xl) var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            opacity: 0.05;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .hero__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero__title {
+            font-size: var(--text-4xl);
+            color: var(--text-primary);
+            line-height: 1.1;
+            font-weight: 800;
+            animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero__subtitle {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+            animation: slideInLeft 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+
+        .hero__cta {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-lg);
+            cursor: pointer;
+            align-self: flex-start;
+            transition: var(--transition-bounce);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero__cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition-slow);
+        }
+
+        .hero__cta:hover::before {
+            left: 100%;
+        }
+
+        .hero__cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero__cta--pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(157, 41, 51, 0.4);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(157, 41, 51, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(157, 41, 51, 0);
+            }
+        }
+
+        .hero__image {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-xl);
+            position: relative;
+            overflow: hidden;
+            animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero__image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white" opacity="0.1"><circle cx="50" cy="50" r="40"/></svg>');
+            background-size: cover;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Enhanced Services Grid with Advanced Animations */
+        .services {
+            padding: var(--space-3xl) var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-gold);
+            border-radius: var(--radius-full);
+            opacity: 0.03;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .services__title {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        /* Advanced Service Card with Hover Effects */
+        .service-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-bounce);
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .service-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .service-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .service-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card__image {
+            width: 100%;
+            height: 220px;
+            background: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card__image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(157, 41, 51, 0.1), rgba(212, 175, 55, 0.1));
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-card__image::after {
+            opacity: 1;
+        }
+
+        .service-card__content {
+            padding: var(--space-xl);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-card__content {
+            transform: translateY(-5px);
+        }
+
+        .service-card__title {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-card__title {
+            color: var(--primary-color);
+        }
+
+        .service-card__price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-sm);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-card__price {
+            transform: scale(1.05);
+        }
+
+        .service-card__rating {
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-card__rating {
+            transform: translateX(5px);
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: var(--space-3xl) var(--space-lg) var(--space-xl);
+            margin-top: var(--space-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-gold);
+            border-radius: var(--radius-full);
+            opacity: 0.05;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .footer__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-2xl);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer__section h3 {
+            margin-bottom: var(--space-lg);
+            font-size: var(--text-xl);
+            color: white;
+        }
+
+        .footer__section a {
+            color: #CBD5E0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: var(--space-sm);
+            transition: var(--transition-normal);
+            position: relative;
+            padding-left: var(--space-sm);
+        }
+
+        .footer__section a::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            transition: var(--transition-normal);
+        }
+
+        .footer__section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer__section a:hover::before {
+            color: var(--secondary-color);
+        }
+
+        .footer__bottom {
+            text-align: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid #4A5568;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Forms with Advanced Interactions */
+        .form__group {
+            margin-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .form__group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            transition: var(--transition-normal);
+        }
+
+        .form__group input,
+        .form__group textarea,
+        .form__group select {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            transition: var(--transition-normal);
+            background: var(--bg-light);
+        }
+
+        .form__group input:focus,
+        .form__group textarea:focus,
+        .form__group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(157, 41, 51, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Advanced Buttons with Ripple Effect */
+        .btn {
+            padding: var(--space-md) var(--space-lg);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--text-base);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+        }
+
+        .btn--primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn--secondary {
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn--secondary:hover {
+            background: var(--bg-white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn--full {
+            width: 100%;
+        }
+
+        /* Enhanced Modal with Advanced Animations */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+
+            to {
+                opacity: 1;
+                backdrop-filter: blur(5px);
+            }
+        }
+
+        .modal__content {
+            background: var(--bg-white);
+            padding: var(--space-2xl);
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal__content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        /* Page Transitions with Advanced Effects */
+        .page {
+            display: none;
+            animation: pageFadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .page--active {
+            display: block;
+            animation: pageFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Enhanced Auth Styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            padding: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            opacity: 0.03;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .auth__card {
+            background: var(--bg-white);
+            padding: var(--space-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 2;
+            animation: authCardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes authCardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .auth__title {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .auth__toggle {
+            display: flex;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .auth__toggle::before {
+            content: '';
+            position: absolute;
+            top: var(--space-sm);
+            left: var(--space-sm);
+            width: calc(50% - var(--space-sm));
+            height: calc(100% - var(--space-md));
+            background: var(--bg-white);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-bounce);
+        }
+
+        .auth__toggle[data-active="vendor"]::before {
+            transform: translateX(100%);
+        }
+
+        .auth__toggle-btn {
+            flex: 1;
+            padding: var(--space-md);
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-normal);
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth__toggle-btn--active {
+            color: var(--primary-color);
+        }
+
+        /* Enhanced Dashboard Styles */
+        .dashboard {
+            min-height: 100vh;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: var(--transition-normal);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card__value {
+            font-size: var(--text-3xl);
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: var(--space-md);
+            transition: var(--transition-normal);
+        }
+
+        .stat-card:hover .stat-card__value {
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Profile Styles */
+        .profile {
+            max-width: 1200px;
+            margin: var(--space-lg) auto;
+            padding: 0 var(--space-lg);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: var(--space-xl);
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile__sidebar {
+            background: var(--bg-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            height: fit-content;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+        }
+
+        .profile__sidebar:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .profile__content {
+            background: var(--bg-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+        }
+
+        .profile__content:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced Booking Styles */
+        .booking-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: var(--transition-normal);
+        }
+
+        .booking-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .booking-item:hover {
+            border-color: var(--primary-light);
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .booking-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: var(--text-lg);
+            transition: var(--transition-normal);
+        }
+
+        .booking-item:hover .booking-price {
+            transform: scale(1.05);
+        }
+
+        /* Loading Spinner Enhancement */
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(157, 41, 51, 0.2);
+            border-top: 4px solid var(--primary-color);
+            border-radius: var(--radius-full);
+            animation: spin 1s linear infinite, pulse 2s ease-in-out infinite;
+            margin: 2rem auto;
+        }
+
+        /* Responsive Design with Enhanced Breakpoints */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: var(--space-xl);
+            }
+
+            .hero__content {
+                align-items: center;
+            }
+
+            .hero__cta {
+                align-self: center;
+            }
+
+            .services__grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav__menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: var(--space-xl);
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition-bounce);
+                z-index: 999;
+            }
+
+            .nav__menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+
+            .search-bar__form {
+                grid-template-columns: 1fr;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--space-sm);
+            }
+
+            .hero__title {
+                font-size: var(--text-3xl);
+            }
+
+            .hero__cta {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .services {
+                padding: var(--space-2xl) var(--space-md);
+            }
+
+            .services__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auth__card {
+                padding: var(--space-xl);
+            }
+        }
+
+        /* Utility Classes for Advanced Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .bounce-in {
+            opacity: 0;
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Particle Background Effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+            animation: float 15s infinite linear;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <a href="#" class="nav__logo" onclick="showPage('home')">
+                    <i class="fas fa-heart"></i>
+                    Eventra
+                </a>
+            </div>
+            <div class="nav__menu" id="navMenu">
+                <a href="#" class="nav__link nav__link--active" onclick="showPage('home')">Home</a>
+                <a href="#" class="nav__link" onclick="showPage('vendors')">Vendors</a>
+                <a href="#" class="nav__link" onclick="showPage('profile')">Profile</a>
+                <a href="#" class="nav__link" onclick="showPage('login')">Login</a>
+            </div>
+            <div class="nav__actions">
+                <button class="nav__search-btn" id="searchToggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="nav__hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="searchBar">
+            <form class="search-bar__form" id="searchForm">
+                <div class="search-bar__group">
+                    <input type="text" placeholder="Search services..." class="search-bar__input" id="searchQuery">
+                </div>
+                <div class="search-bar__group">
+                    <input type="text" placeholder="City" class="search-bar__input" id="searchCity">
+                </div>
+                <div class="search-bar__group">
+                    <input type="date" class="search-bar__input" id="searchDate">
+                </div>
+                <button type="submit" class="search-bar__btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page page--active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="particles" id="particles"></div>
+            <div class="hero__content">
+                <h1 class="hero__title">Find Perfect Wedding Vendors in Bihar</h1>
+                <p class="hero__subtitle">Connect with trusted photographers, venues, caterers and more for your special day</p>
+                <button class="hero__cta hero__cta--pulse" onclick="showPage('vendors')">
+                    <i class="fas fa-search"></i> Find Vendors
+                </button>
+            </div>
+            <div class="hero__image">
+                <i class="fas fa-heart" style="font-size: 4rem; opacity: 0.8;"></i>
+            </div>
+        </section>
+
+        <!-- Popular Services -->
+        <section class="services">
+            <h2 class="services__title">Popular Services</h2>
+            <div class="services__grid" id="servicesGrid">
+                <div class="service-card">
+                    <div class="service-card__image">
+                        <i class="fas fa-building" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Wedding Venues</h3>
+                        <div class="service-card__price">Starting from ₹25,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__image">
+                        <i class="fas fa-camera" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Photographers</h3>
+                        <div class="service-card__price">Starting from ₹15,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__image">
+                        <i class="fas fa-utensils" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Caterers</h3>
+                        <div class="service-card__price">Starting from ₹20,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.4
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Vendors Page -->
+    <div id="vendors" class="page">
+        <main class="container" style="padding: var(--space-2xl) 0;">
+            <h1 class="fade-in">Find Wedding Vendors</h1>
+            <div class="services__grid" style="margin-top: var(--space-xl);">
+                <div class="service-card" onclick="showPage('vendor-detail')">
+                    <div class="service-card__image">
+                        <i class="fas fa-building" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Rituals & Events</h3>
+                        <div class="service-card__price">Starting from ₹25,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                        <button class="btn btn--primary" style="margin-top: var(--space-md);">View Details</button>
+                    </div>
+                </div>
+                <div class="service-card" onclick="showPage('vendor-detail')">
+                    <div class="service-card__image">
+                        <i class="fas fa-camera" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Capture Moments Photography</h3>
+                        <div class="service-card__price">Starting from ₹15,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                        <button class="btn btn--primary" style="margin-top: var(--space-md);">View Details</button>
+                    </div>
+                </div>
+                <div class="service-card" onclick="showPage('vendor-detail')">
+                    <div class="service-card__image">
+                        <i class="fas fa-utensils" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Royal Caterers</h3>
+                        <div class="service-card__price">Starting from ₹20,000</div>
+                        <div class="service-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.4
+                        </div>
+                        <button class="btn btn--primary" style="margin-top: var(--space-md);">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vendor Detail Page -->
+    <div id="vendor-detail" class="page">
+        <main class="container" style="padding: var(--space-2xl) 0;">
+            <button class="btn btn--secondary" onclick="showPage('vendors')" style="margin-bottom: var(--space-lg);">
+                <i class="fas fa-arrow-left"></i> Back to Vendors
+            </button>
+
+            <div class="hero">
+                <div class="hero__content">
+                    <h1 class="hero__title">Rituals & Events</h1>
+                    <p class="hero__subtitle">Premium wedding venue in Patna with traditional and modern amenities</p>
+                    <div style="display: flex; gap: var(--space-md); margin: var(--space-lg) 0;">
+                        <span class="service-card__rating">★★★★☆ 4.6</span>
+                        <span class="service-card__price">Starting from ₹25,000</span>
+                    </div>
+                    <button class="hero__cta" onclick="showPage('checkout')">
+                        <i class="fas fa-calendar-check"></i> Book This Venue
+                    </button>
+                </div>
+                <div class="hero__image">
+                    <i class="fas fa-images" style="font-size: 4rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+
+            <div class="services" style="padding: 0;">
+                <h2 class="fade-in">Packages</h2>
+                <div class="services__grid">
+                    <div class="service-card">
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Basic Package</h3>
+                            <div class="service-card__price">₹25,000</div>
+                            <p>Basic decoration, sound system, and seating for up to 200 guests</p>
+                            <button class="btn btn--primary" style="margin-top: var(--space-md);" onclick="showPage('checkout')">Select Package</button>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Deluxe Package</h3>
+                            <div class="service-card__price">₹50,000</div>
+                            <p>Premium decoration, professional sound system, LED lighting, and seating for up to 500 guests</p>
+                            <button class="btn btn--primary" style="margin-top: var(--space-md);" onclick="showPage('checkout')">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page">
+        <main class="container" style="padding: var(--space-2xl) 0; max-width: 800px;">
+            <button class="btn btn--secondary" onclick="showPage('vendor-detail')" style="margin-bottom: var(--space-lg);">
+                <i class="fas fa-arrow-left"></i> Back to Vendor
+            </button>
+
+            <h1 class="fade-in">Checkout</h1>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); margin-top: var(--space-xl);">
+                <!-- Booking Summary -->
+                <section class="fade-in">
+                    <h2>Booking Summary</h2>
+                    <div class="booking-item">
+                        <h3>Deluxe Package</h3>
+                        <p>Vendor: Rituals & Events</p>
+                        <p>Category: Venue</p>
+                        <p class="booking-price">₹50,000</p>
+                    </div>
+                </section>
+
+                <!-- Booking Form -->
+                <section class="fade-in">
+                    <h2>Booking Details</h2>
+                    <form id="checkoutForm">
+                        <div class="form__group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Event Date *</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Guest Count</label>
+                            <input type="number" id="guestCount" min="1" value="100">
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full" style="margin-top: var(--space-lg);">
+                            <i class="fas fa-lock"></i> Confirm & Pay
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="auth-container">
+            <div class="auth__card">
+                <h1 class="auth__title">Welcome to Eventra</h1>
+
+                <!-- User Type Toggle -->
+                <div class="auth__toggle" data-active="customer">
+                    <button class="auth__toggle-btn auth__toggle-btn--active" data-type="customer">Customer</button>
+                    <button class="auth__toggle-btn" data-type="vendor">Vendor</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth__form" id="loginForm">
+                    <div class="form__group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin: var(--space-lg) 0;">
+                    <p>Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+                </div>
+            </div>
+
+            <!-- Registration Form (Hidden by default) -->
+            <div class="auth__card" id="registerCard" style="display: none;">
+                <h1 class="auth__title">Create Account</h1>
+
+                <form class="auth__form" id="registerForm">
+                    <div class="form__group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+
+                    <div class="form__group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="registerConfirm" required>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: var(--space-lg);">
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <main class="profile">
+            <div class="profile__sidebar">
+                <div class="profile__info">
+                    <div style="width: 80px; height: 80px; background: var(--border-color); border-radius: 50%; margin-bottom: var(--space-md); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user" style="font-size: 2rem; color: var(--text-light);"></i>
+                    </div>
+                    <h2 id="userName">Guest User</h2>
+                    <p id="userEmail">guest@example.com</p>
+                </div>
+
+                <nav style="margin-top: var(--space-xl);">
+                    <a href="#" class="nav__link nav__link--active" onclick="showProfileSection('bookings')">
+                        <i class="fas fa-calendar-alt"></i> My Bookings
+                    </a>
+                    <a href="#" class="nav__link" onclick="showProfileSection('settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="profile__content">
+                <!-- Bookings Section -->
+                <section id="bookingsSection">
+                    <h2>My Bookings</h2>
+                    <div class="bookings-list" id="bookingsList">
+                        <div class="booking-item">
+                            <h3>Deluxe Package - Rituals & Events</h3>
+                            <p>Date: December 15, 2024</p>
+                            <p>Guests: 300</p>
+                            <p>Status: <span style="color: var(--success-color);">Confirmed</span></p>
+                            <p class="booking-price">₹50,000</p>
+                            <button class="btn btn--secondary" style="margin-top: var(--space-md);">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settingsSection" style="display: none;">
+                    <h2>Profile Settings</h2>
+                    <form class="settings-form" id="settingsForm">
+                        <div class="form__group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="Guest User" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" value="guest@example.com" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label>Phone</label>
+                            <input type="tel" id="profilePhone" placeholder="Enter your phone number">
+                        </div>
+
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vendor Dashboard -->
+    <div id="vendor-dashboard" class="page">
+        <main class="dashboard">
+            <div class="container" style="padding: var(--space-2xl) 0;">
+                <h1 class="fade-in">Vendor Dashboard</h1>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Bookings</h3>
+                        <p class="stat-card__value">12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Upcoming Events</h3>
+                        <p class="stat-card__value">3</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Revenue</h3>
+                        <p class="stat-card__value">₹2,40,000</p>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div style="background: var(--bg-white); padding: var(--space-xl); border-radius: var(--radius-lg); margin-top: var(--space-xl); box-shadow: var(--shadow-md);">
+                    <h2>Recent Bookings</h2>
+                    <div style="overflow-x: auto; margin-top: var(--space-lg);">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th style="padding: var(--space-md); text-align: left; border-bottom: 1px solid var(--border-color);">Customer</th>
+                                    <th style="padding: var(--space-md); text-align: left; border-bottom: 1px solid var(--border-color);">Service</th>
+                                    <th style="padding: var(--space-md); text-align: left; border-bottom: 1px solid var(--border-color);">Date</th>
+                                    <th style="padding: var(--space-md); text-align: left; border-bottom: 1px solid var(--border-color);">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: var(--space-md); border-bottom: 1px solid var(--border-color);">Amit Kumar</td>
+                                    <td style="padding: var(--space-md); border-bottom: 1px solid var(--border-color);">Deluxe Package</td>
+                                    <td style="padding: var(--space-md); border-bottom: 1px solid var(--border-color);">Dec 15, 2024</td>
+                                    <td style="padding: var(--space-md); border-bottom: 1px solid var(--border-color); color: var(--success-color);">Confirmed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Payment Processing Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal__content">
+            <div id="paymentStatus">
+                <div style="text-align: center;">
+                    <div class="loader"></div>
+                    <p>Processing your payment...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__content">
+            <div class="footer__section">
+                <h3>Eventra</h3>
+                <p>Your trusted wedding vendor platform in Bihar</p>
+            </div>
+            <div class="footer__section">
+                <h4>Quick Links</h4>
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('vendors')">Vendors</a>
+                <a href="#" onclick="showPage('login')">Login</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2024 Eventra. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global app state
+        const Eventra = {
+            state: {
+                user: null,
+                cart: [],
+                currentPage: 'home'
+            },
+            storage: {
+                get: (key) => {
+                    try {
+                        const item = localStorage.getItem(`Eventra.v1.${key}`);
+                        return item ? JSON.parse(item) : null;
+                    } catch (error) {
+                        return null;
+                    }
+                },
+                set: (key, value) => {
+                    try {
+                        localStorage.setItem(`Eventra.v1.${key}`, JSON.stringify(value));
+                        return true;
+                    } catch (error) {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        // Enhanced Page Management with Transitions
+        function showPage(pageId) {
+            // Get current active page
+            const currentPage = document.querySelector('.page--active');
+
+            // If we're already on this page, do nothing
+            if (currentPage && currentPage.id === pageId) return;
+
+            // Hide all pages with animation
+            document.querySelectorAll('.page').forEach(page => {
+                if (page.classList.contains('page--active')) {
+                    page.classList.remove('page--active');
+                    page.classList.add('page--transition-out');
+                    setTimeout(() => {
+                        page.classList.remove('page--transition-out');
+                    }, 300);
+                }
+            });
+
+            // Show selected page with animation after a short delay
+            setTimeout(() => {
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('page--active');
+                    Eventra.state.currentPage = pageId;
+
+                    // Update navigation
+                    updateNavigation(pageId);
+
+                    // Initialize scroll animations for new page
+                    initScrollAnimations();
+                }
+            }, 300);
+        }
+
+        function updateNavigation(activePage) {
+            document.querySelectorAll('.nav__link').forEach(link => {
+                link.classList.remove('nav__link--active');
+                if (link.getAttribute('onclick') === `showPage('${activePage}')`) {
+                    link.classList.add('nav__link--active');
+                }
+            });
+        }
+
+        // Enhanced Auth Management
+        function showRegister() {
+            document.querySelector('.auth__card').style.display = 'none';
+            document.getElementById('registerCard').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('registerCard').style.display = 'none';
+            document.querySelector('.auth__card').style.display = 'block';
+        }
+
+        // Enhanced Profile Section Management
+        function showProfileSection(section) {
+            document.getElementById('bookingsSection').style.display = section === 'bookings' ? 'block' : 'none';
+            document.getElementById('settingsSection').style.display = section === 'settings' ? 'block' : 'none';
+
+            // Update navigation
+            document.querySelectorAll('.profile__sidebar .nav__link').forEach(link => {
+                link.classList.remove('nav__link--active');
+            });
+            event.target.classList.add('nav__link--active');
+        }
+
+        // Enhanced Form Handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search form
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    showPage('vendors');
+                });
+            }
+
+            // Checkout form
+            const checkoutForm = document.getElementById('checkoutForm');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    processPayment();
+                });
+            }
+
+            // Login form
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleLogin();
+                });
+            }
+
+            // Register form
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleRegistration();
+                });
+            }
+
+            // Settings form
+            const settingsForm = document.getElementById('settingsForm');
+            if (settingsForm) {
+                settingsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Add animation to success message
+                    const btn = settingsForm.querySelector('button');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+                    btn.style.background = 'var(--success-color)';
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                    }, 2000);
+                });
+            }
+
+            // Auth toggle
+            const authToggle = document.querySelector('.auth__toggle');
+            document.querySelectorAll('.auth__toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.auth__toggle-btn').forEach(b => {
+                        b.classList.remove('auth__toggle-btn--active');
+                    });
+                    this.classList.add('auth__toggle-btn--active');
+                    authToggle.setAttribute('data-active', this.dataset.type);
+                });
+            });
+
+            // Mobile navigation
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Search toggle
+            const searchToggle = document.getElementById('searchToggle');
+            const searchBar = document.getElementById('searchBar');
+            if (searchToggle && searchBar) {
+                searchToggle.addEventListener('click', function() {
+                    searchBar.style.display = searchBar.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+
+            // Header scroll effect
+            let lastScrollY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.header');
+
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Hide header on scroll down, show on scroll up
+                if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                    header.classList.add('hidden');
+                } else {
+                    header.classList.remove('hidden');
+                }
+
+                lastScrollY = window.scrollY;
+            });
+
+            // Check if user is logged in
+            const user = Eventra.storage.get('user');
+            if (user) {
+                Eventra.state.user = user;
+                updateUserInterface();
+            }
+
+            // Initialize scroll animations
+            initScrollAnimations();
+
+            // Create particles
+            createParticles();
+        });
+
+        // Enhanced Login Function
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const userType = document.querySelector('.auth__toggle-btn--active').dataset.type;
+
+            // Simple validation
+            if (!email || !password) {
+                // Add shake animation to form
+                const loginForm = document.getElementById('loginForm');
+                loginForm.classList.add('shake');
+                setTimeout(() => {
+                    loginForm.classList.remove('shake');
+                }, 500);
+                return;
+            }
+
+            // Simulate login with loading animation
+            const loginBtn = document.querySelector('#loginForm button');
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+            loginBtn.disabled = true;
+
+            setTimeout(() => {
+                // Create user object
+                const user = {
+                    id: 'user_' + Date.now(),
+                    email: email,
+                    name: email.split('@')[0],
+                    role: userType,
+                    loginTime: new Date().toISOString()
+                };
+
+                Eventra.state.user = user;
+                Eventra.storage.set('user', user);
+
+                // Show success animation
+                loginBtn.innerHTML = '<i class="fas fa-check"></i> Success!';
+                loginBtn.style.background = 'var(--success-color)';
+
+                setTimeout(() => {
+                    // Redirect based on role
+                    if (user.role === 'vendor') {
+                        showPage('vendor-dashboard');
+                    } else {
+                        showPage('profile');
+                    }
+
+                    updateUserInterface();
+
+                    // Reset button
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                    loginBtn.style.background = '';
+                }, 1000);
+
+            }, 1500);
+        }
+
+        // Enhanced Registration Function
+        function handleRegistration() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirm').value;
+
+            // Validation
+            if (!name || !email || !password || !confirmPassword) {
+                // Add shake animation to form
+                const registerForm = document.getElementById('registerForm');
+                registerForm.classList.add('shake');
+                setTimeout(() => {
+                    registerForm.classList.remove('shake');
+                }, 500);
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+
+            // Simulate registration with loading animation
+            const registerBtn = document.querySelector('#registerForm button');
+            const originalText = registerBtn.innerHTML;
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            registerBtn.disabled = true;
+
+            setTimeout(() => {
+                // Create user object
+                const user = {
+                    id: 'user_' + Date.now(),
+                    email: email,
+                    name: name,
+                    role: 'customer', // Default to customer for registration
+                    loginTime: new Date().toISOString()
+                };
+
+                Eventra.state.user = user;
+                Eventra.storage.set('user', user);
+
+                // Show success animation
+                registerBtn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                registerBtn.style.background = 'var(--success-color)';
+
+                setTimeout(() => {
+                    showPage('profile');
+                    updateUserInterface();
+
+                    // Reset button
+                    registerBtn.innerHTML = originalText;
+                    registerBtn.disabled = false;
+                    registerBtn.style.background = '';
+                }, 1000);
+
+            }, 1500);
+        }
+
+        // Enhanced Payment Processing
+        function processPayment() {
+            const payBtn = document.querySelector('#checkoutForm button[type="submit"]');
+            const originalText = payBtn.innerHTML;
+
+            // Disable button and show processing
+            payBtn.disabled = true;
+            payBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            // Show payment modal
+            const modal = document.getElementById('paymentModal');
+            modal.style.display = 'flex';
+
+            // Simulate payment processing
+            setTimeout(() => {
+                // Save booking
+                const booking = {
+                    id: 'booking_' + Date.now(),
+                    vendor: 'Rituals & Events',
+                    package: 'Deluxe Package',
+                    amount: 50000,
+                    date: document.getElementById('eventDate').value,
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                };
+
+                const bookings = Eventra.storage.get('bookings') || [];
+                bookings.push(booking);
+                Eventra.storage.set('bookings', bookings);
+
+                // Update payment status with success animation
+                document.getElementById('paymentStatus').innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="color: var(--success-color); font-size: 3rem; margin-bottom: var(--space-md); animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);">✓</div>
+                        <h3>Payment Successful!</h3>
+                        <p>Your booking has been confirmed.</p>
+                        <p>Redirecting to your profile...</p>
+                    </div>
+                `;
+
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    showPage('profile');
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = originalText;
+                }, 2000);
+
+            }, 3000);
+        }
+
+        // Enhanced User Interface Update
+        function updateUserInterface() {
+            if (Eventra.state.user) {
+                // Update profile information
+                const userName = document.getElementById('userName');
+                const userEmail = document.getElementById('userEmail');
+
+                if (userName) {
+                    userName.textContent = Eventra.state.user.name;
+                    // Add animation
+                    userName.style.animation = 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    setTimeout(() => {
+                        userName.style.animation = '';
+                    }, 600);
+                }
+                if (userEmail) userEmail.textContent = Eventra.state.user.email;
+
+                // Update navigation
+                const loginLink = document.querySelector('.nav__link[onclick="showPage(\'login\')"]');
+                if (loginLink) {
+                    loginLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                    loginLink.onclick = function() {
+                        // Add confirmation with animation
+                        if (confirm('Are you sure you want to logout?')) {
+                            Eventra.state.user = null;
+                            Eventra.storage.set('user', null);
+                            // Add fade out animation to current page
+                            document.querySelector('.page--active').classList.add('page--transition-out');
+                            setTimeout(() => {
+                                showPage('home');
+                                updateUserInterface();
+                            }, 300);
+                        }
+                    };
+                }
+            } else {
+                // Reset navigation if user logs out
+                const loginLink = document.querySelector('.nav__link[onclick]');
+                if (loginLink && loginLink.innerHTML.includes('Logout')) {
+                    loginLink.innerHTML = 'Login';
+                    loginLink.onclick = function() {
+                        showPage('login');
+                    };
+                }
+            }
+        }
+
+        // Enhanced Scroll Animations
+        function initScrollAnimations() {
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+
+            const displayScrollElement = (element) => {
+                element.classList.add('revealed');
+            };
+
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.2)) {
+                        displayScrollElement(el);
+                    }
+                });
+            };
+
+            // Initial check
+            handleScrollAnimation();
+
+            // Listen for scroll
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+        }
+
+        // Enhanced Particle System
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                // Random animation delay and duration
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+
+                // Random color variation
+                const hue = Math.random() * 10 + 350; // Red to purple range
+                particle.style.background = `hsl(${hue}, 70%, 60%)`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // CSS for enhanced animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            
+            .shake {
+                animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            }
+            
+            .nav__menu--open {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                box-shadow: var(--shadow-lg);
+                padding: var(--space-lg);
+            }
+            
+            @media (max-width: 768px) {
+                .nav__menu {
+                    display: none;
+                }
+                
+                .profile {
+                    grid-template-columns: 1fr;
+                }
+                
+                #checkout .container > div {
+                    grid-template-columns: 1fr;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the app with enhanced animations
+        showPage('home');
+    </script>
+</body>
+
+</html>
